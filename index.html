@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardify | Student ID Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-id-card"></i></div>
+            <span>ID CARD</span>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <span class="eyebrow">STUDENT ID GENERATOR</span>
+            <h1>Create your <span>Student ID.</span></h1>
+            <p>Fill in your details and generate your personalized student identity card.</p>
+        </section>
+
+        <section class="workspace">
+
+            <!-- FORM SECTION -->
+            <div class="form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Student Details</h2>
+                        <p>Enter the information below</p>
+                    </div>
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <select id="course" required>
+                                <option value="">Select course</option>
+                                <option>B.Tech</option>
+                                <option>M.Tech</option>
+                                <option>BCA</option>
+                                <option>MCA</option>
+                                <option>BBA</option>
+                                <option>MBA</option>
+                                <option>B.Sc</option>
+                                <option>BA</option>
+                                <option>B.Com</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="branch">Branch</label>
+                            <select id="branch" required>
+                                <option value="">Select branch</option>
+                                <option>Computer Science</option>
+                                <option>Information Technology</option>
+                                <option>Electronics</option>
+                                <option>Mechanical</option>
+                                <option>Civil</option>
+                                <option>Electrical</option>
+                                <option>AI & ML</option>
+                                <option>Data Science</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="year">Academic Year</label>
+                            <select id="year" required>
+                                <option value="">Select year</option>
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                                <option>4th Year</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Section</label>
+                            <div class="section-options">
+                                <label class="section-option">
+                                    <input type="radio" name="section" value="A" checked>
+                                    <span>A</span>
+                                </label>
+                                <label class="section-option">
+                                    <input type="radio" name="section" value="B">
+                                    <span>B</span>
+                                </label>
+                                <label class="section-option">
+                                    <input type="radio" name="section" value="C">
+                                    <span>C</span>
+                                </label>
+                                <label class="section-option">
+                                    <input type="radio" name="section" value="D">
+                                    <span>D</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" placeholder="Enter your address" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student Photograph</label>
+                        <label for="photo" class="upload-box">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="uploadText">Click to upload photograph</span>
+                            <small>JPG, PNG or WEBP</small>
+                        </label>
+                        <input type="file" id="photo" accept="image/*" hidden>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="reset-btn" id="resetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                        <button type="button" class="generate-btn" id="generateBtn">
+                            Generate ID <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- PREVIEW SECTION -->
+            <div class="preview-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>ID Preview</h2>
+                        <p>Your card will appear here</p>
+                    </div>
+                    <span class="preview-tag">LIVE PREVIEW</span>
+                </div>
+
+                <div class="card-stage">
+
+                    <div class="student-card" id="studentCard">
+
+                        <div class="card-top">
+                            <div class="college-logo">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="college-info">
+                                <h3>YOUR COLLEGE NAME</h3>
+                                <p>YOUR COLLEGE ADDRESS</p>
+                            </div>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="card-title">STUDENT IDENTITY CARD</div>
+
+                        <div class="card-content">
+
+                            <div class="photo-frame">
+                                <img id="previewPhoto" src="" alt="Student photograph">
+                                <div id="photoPlaceholder">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            </div>
+
+                            <div class="student-info">
+                                <h2 id="previewName">Student Name</h2>
+                                <p class="roll-display" id="previewRoll">Roll No: XXXXX</p>
+
+                                <div class="info-line">
+                                    <span>Course</span>
+                                    <strong id="previewCourse">B.Tech</strong>
+                                </div>
+
+                                <div class="info-line">
+                                    <span>Branch</span>
+                                    <strong id="previewBranch">Computer Science</strong>
+                                </div>
+
+                                <div class="info-line">
+                                    <span>Year / Section</span>
+                                    <strong id="previewYear">1st Year / A</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-bottom">
+                            <div>
+                                <span>VALID STUDENT ID</span>
+                                <strong id="previewPhone">Phone: XXXXXXXX</strong>
+                            </div>
+                            <div class="signature">
+                                AUTHORIZED SIGNATURE
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="preview-actions">
+                    <button id="printBtn" class="print-btn">
+                        <i class="fa-solid fa-print"></i> Print / Save PDF
+                    </button>
+                </div>
+
+                <p class="preview-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Replace the sample college name and address with your own.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Made with <i class="fa-solid fa-heart"></i> using Cardify
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
